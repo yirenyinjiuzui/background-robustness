@@ -2,13 +2,15 @@
 
 **How much does a classifier rely on the background?** In a two-person study I co-authored, we scored the same 4,050 ImageNet-9 foregrounds on two backgrounds. Accuracy dropped by **4.72 percentage points** for ResNet-50 and **6.25 points** for ConvNeXt-Tiny.
 
-[Try the viewer](#try-the-viewer) · [Test the explanations](#test-the-explanations) · [Reproduce the numbers](#reproduce-the-numbers)
+[Open the live demo](https://yirenyinjiuzui.github.io/background-robustness/) · [Try the viewer](#try-the-viewer) · [Test the explanations](#test-the-explanations) · [Reproduce the numbers](#reproduce-the-numbers)
 
 ![Illustrated bird on two backgrounds alongside observed ImageNet-9 accuracy drops, class comparisons and paired counts](preview.png)
 
 ## Try the viewer
 
-Download the repository as a ZIP, extract it and open [explore.html](explore.html) in a browser. The viewer works offline in English and Chinese. The bird is a diagram of the intervention. Every number comes from the original experiment.
+Compare accuracy for same-class and random backgrounds across nine categories. The illustrated bird shows how the experiment works. The numbers come from the original study.
+
+For offline use, [download the ZIP](https://codeload.github.com/yirenyinjiuzui/background-robustness/zip/refs/heads/main), extract it and open `explore.html` in a browser. Both versions support English and Chinese.
 
 Start with **Insect**, then select **Wheeled vehicle**. For insects, ConvNeXt-Tiny lost 12.44 points and ResNet-50 lost 9.11. For wheeled vehicles the order reversed, with drops of 4.44 and 6.22 points respectively. Each group contains 450 paired foregrounds. These class comparisons are descriptive.
 
