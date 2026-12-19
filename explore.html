@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background Shift · ImageNet-9</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182f39;--muted:#516771;--bg:#f4f6f5;--line:#d9e1df;--green:#006b63;--r:#3e6297;--c:#bf512f}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100%,1310px);margin:auto;padding:24px clamp(14px,3.4vw,44px)}
+header,.row,.brand,.switch,.legend,.keys,.numbers,.metric,.setting{display:flex;align-items:center;gap:12px}
+header,.row,.metric{justify-content:space-between}
+.brand{font-weight:720;letter-spacing:-.5px;font-size:23px}
+header{margin-bottom:20px}.switch{margin-left:auto;background:#e3e9e8;gap:3px;padding:4px;border-radius:10px}
+button,select{cursor:pointer;color:var(--ink);font:inherit;font-size:14px;font-weight:600;border:1px solid #cdd7d6;background:#fff;min-height:36px;border-radius:7px;padding:6px 12px}
+select{padding-right:7px}
+button:hover,select:hover{border-color:var(--green)}
+button:focus-visible,select:focus-visible{outline:3px solid #d79661;outline-offset:2px}
+.switch button{border:0;background:none}
+.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #33545220;color:#006257}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(23px,2.5vw,32px);line-height:1.25;letter-spacing:-.03em}
+h2{font-size:18px;letter-spacing:-.3px;line-height:1.35}
+p,.hint{font-size:14px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1fr 1.05fr;gap:16px;margin-bottom:16px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:21px 23px;min-width:0}
+.picture{padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:#112f38;color:white}
+.picture svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:#e5f2ef;padding:11px 16px;text-align:center}
+.eyebrow{font:650 12px/1.4 Consolas,monospace;letter-spacing:.07em;color:var(--green);text-transform:uppercase}
+#metrics .row{margin-bottom:12px}
+.metric{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:640;gap:6px}
+.numbers{gap:9px}.numbers strong{font-size:17px;font-weight:700;min-width:87px;text-align:right;color:#a23f20}
+#diff{margin-top:13px}
+.keys{gap:6px}.keys i{width:10px;height:10px;display:inline-block;border-radius:3px}
+.r{background:var(--r)}.c{background:var(--c)}
+.legend{margin:10px 0 11px;color:var(--muted);font-size:13px}
+.cat{width:100%;display:grid;grid-template-columns:34% 1fr 19%;gap:9px;align-items:center;padding:2px 7px;border:1px solid transparent;font-weight:500;min-height:30px;text-align:left;font-size:13px;line-height:1.2}
+.cat:hover,.cat[aria-pressed=true]{background:#edf5f3;border-color:#b9d9d0}
+.cat b{font-weight:550;text-align:right;font-size:12px}
+.cat i{display:block;height:6px;border-radius:0 2px 2px 0}.cat i+i{margin-top:3px}
+.cat .bars{background:linear-gradient(to right,#e1e8e7 1px,transparent 1px) 0 0/33.333% 100%}
+.cat b span{display:inline-block;min-width:31px;text-align:right}
+.cat b span:first-child{color:#34568c}.cat b span:last-child{color:#aa4326}
+@media(min-width:1051px){.cat{min-height:35px}.cat b span{min-width:39px}.cat b{font-size:13px}}
+#all{font-size:13px;padding:4px 11px;min-height:29px}
+table{width:100%;border-collapse:collapse;margin:12px 0 15px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;font-size:14px;border-bottom:1px solid #e5ebea;padding:9px 3px}
+th{font-size:13px;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+tfoot td{font-weight:700}
+.note{background:#eef5f3;border-radius:8px;padding:12px 14px;color:#244e4c;font-size:14px}
+#pairNote{margin-top:14px}
+#plot{width:100%;display:block}
+.control{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.setting{gap:6px;color:var(--muted);font-size:13px}
+#methods button{border:0;font-size:14px;text-align:left;background:transparent;padding:4px 7px}
+#methods button[aria-pressed=true]{color:#00665d;background:#def0eb}
+#methods th:first-child{width:44%}
+#methods td{padding:6px 2px}
+#methodHeading{margin:5px 0 4px}
+#methodIntro{margin:9px 0}
+#budget{width:100%;accent-color:#006b63;cursor:pointer;margin:10px 0}
+#chart .legend{gap:18px}
+#choice{font-size:13px;color:#00665d;font-weight:600}
+#readings{margin:6px 0}
+#readings b{font-size:16px}
+footer{font-size:13px;color:#54676f;line-height:1.55}
+@media(max-width:1050px){
+.layout{grid-template-columns:1fr}.picture svg{max-height:320px}.cat{min-height:34px}.cat b span{min-width:39px}
+#plot{max-height:270px}.brand{font-size:21px}
+}
+@media(max-width:750px){
+header{flex-wrap:wrap;gap:10px;margin-bottom:14px}.switch{order:3;width:100%}.switch button{flex:1}
+main{padding:15px 12px}.layout{gap:12px;margin-bottom:12px}.panel{padding:16px 14px}.picture{padding:0}
+h2{font-size:16px}.metric{font-size:13px;gap:2px}.numbers{gap:5px}.numbers strong{min-width:65px;font-size:14px}
+.cat{font-size:12px;gap:6px;grid-template-columns:32% 1fr 24%;padding:2px 3px}
+.cat b span{min-width:30px}.cat b span+span{margin-left:3px}
+#category{max-width:51%}.setting{flex-wrap:wrap}.control{gap:7px}
+td,th,#methods button{font-size:12px}button,select{font-size:13px}#methods button{min-height:30px}
+p,figcaption,.note{font-size:13px}
+}
+@media(max-width:410px){.metric{flex-wrap:wrap}.numbers{gap:7px;justify-content:space-between}.numbers strong{font-size:13px}.row{gap:7px;flex-wrap:wrap}.keys{gap:4px}.metric .keys i{display:none}#methods th:first-child{width:38%}.setting label{font-size:12px}.legend{gap:10px}.cat{min-height:37px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#14313a" rx="9"/><circle cx="24" cy="11" r="4" fill="#ffb275"/><path fill="#74d7c0" d="M5 27l10-16 6 10 4-5 6 11z"/></svg>Background Shift</div>
+<div class="switch"><button id="swap" aria-pressed="true"></button><button id="xai" aria-pressed="false"></button></div>
+<button id="lang">中文</button>
+</header>
+<section id="overview">
+<div class="layout">
+<figure class="panel picture">
+<svg viewBox="0 0 560 236" role="img" aria-labelledby="diagramTitle">
+<title id="diagramTitle">Illustration of one bird on two backgrounds</title>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a3d9cc"/><stop offset="1" stop-color="#fff2bd"/></linearGradient>
+<linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#ffcc9c"/><stop offset="1" stop-color="#fa9775"/></linearGradient>
+<g id="pine" fill="currentColor"><path d="M0 0L-9 24H-5L-16 42H-9L-22 63H22L9 42H16L5 24H9Z"/><path d="M-2 58H2V80H-2Z"/></g>
+<g id="bird">
+<path fill="#152d3b" d="M132 130L58 182L68 182L56 193L113 170Z"/>
+<path stroke="#303638" stroke-width="3" fill="none" d="M133 158L130 175L144 172M157 154L155 173L168 172"/>
+<path d="M91 152Q109 116 137 105C147 67 185 67 191 97C194 116 187 145 166 158Q135 176 91 152Z" fill="#fbf0d1"/>
+<path d="M139 108Q155 87 177 88Q199 97 185 131Q174 148 143 146Q154 129 139 108Z" fill="#ec6c34"/>
+<path d="M132 110Q145 69 170 77Q186 79 191 98Q178 86 155 112Z" fill="#173641"/>
+<path d="M186 94L210 101L188 105Z" fill="#273841"/>
+<path d="M80 161Q108 111 137 102Q168 106 143 137Q124 157 80 161" fill="#214757"/>
+<path d="M97 148L131 118M104 148L137 126M116 146L137 133" stroke="#adc6ba" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="176" cy="93" r="5" fill="#fff9df"/><circle cx="177" cy="93" r="3.4" fill="#0c222c"/>
+<path d="M0 211L106 178L227 164L280 161L280 170L105 187L0 224Z" fill="#253940"/>
+<path d="M191 172L236 135L215 161L249 143L217 170Z" fill="#253940"/>
+</g>
+</defs>
+<rect width="280" height="236" fill="url(#sky)"/><circle cx="103" cy="87" r="36" fill="#fff4c9"/>
+<path fill="#8bb4a6" d="M0 118L50 76L107 125L175 91L213 102L280 58V236H0Z"/>
+<path fill="#568e82" d="M0 132L40 104L142 145L237 112L280 91V236H0Z"/>
+<path fill="#2f6b61" d="M0 165Q171 134 280 187V236H0Z"/>
+<g color="#316861"><use href="#pine" transform="translate(44 76) scale(1.22)"/><use href="#pine" transform="translate(78 115) scale(.75)"/><use href="#pine" transform="translate(232 96) scale(.86)"/><use href="#pine" transform="translate(256 75) scale(1.1)"/></g>
+<path fill="#184b4a" d="M0 173L230 214L280 196V236H0Z"/>
+<rect x="280" width="280" height="236" fill="url(#sunset)"/>
+<circle cx="505" cy="83" r="35" fill="#fff0c4"/>
+<path d="M280 95H311V119H349V102H395V86H433V115H484V133H524V70H551V126H560V236H280Z" fill="#b97764"/>
+<path d="M280 133H327V90H350V164H378V133H435V145H492V108H516V151H560V236H280Z" fill="#866064"/>
+<g stroke="#734e48" fill="none"><path d="M327 154V52H335V154M300 78H405V72H300ZM302 72L332 52L398 72M388 78V116" stroke-width="3"/></g>
+<path d="M280 194L336 161L396 193L437 174L476 198L516 170L560 190V236H280Z" fill="#4f4650"/>
+<path d="M290 159H313M290 167H313M501 126H508M501 134H508M492 211H537M305 218H342" stroke="#fbc38c" stroke-width="4" stroke-dasharray="6 4"/>
+<use href="#bird"/><use href="#bird" x="280"/>
+<path d="M280 0V236" stroke="#fff" stroke-width="3"/>
+<g fill="#183743" font-size="14" font-weight="650" text-anchor="middle"><text id="same" x="140" y="30"></text><text id="rand" x="420" y="30"></text></g>
+</svg>
+<figcaption id="caption"></figcaption>
+</figure>
+<section class="panel" id="metrics" aria-live="polite">
+<div class="row"><span class="eyebrow" id="dataset"></span><select id="category"></select></div>
+<h1 id="question"></h1>
+<div id="numbers"></div><p id="diff"></p>
+</section>
+</div>
+<div class="layout">
+<section class="panel"><div class="row"><h2 id="classes"></h2><button id="all"></button></div>
+<div class="legend" id="legend"></div>
+<div id="ranks"></div></section>
+<section class="panel">
+<div class="row"><h2 id="outcome"></h2><p id="size"></p></div>
+<table id="summary"></table><div class="note" id="context"></div><p id="pairNote"></p>
+</section>
+</div>
+</section>
+<section id="methodsPage" hidden>
+<section class="panel">
+<h1 id="methodHeading"></h1><p id="methodIntro"></p>
+<div class="control">
+<div class="setting"><label id="stageLabel" for="stage"></label><select id="stage"><option value="selection"></option><option value="heldout"></option></select></div>
+<div class="setting"><label id="modelLabel" for="model"></label><select id="model"><option>ResNet-50</option><option>ConvNeXt-Tiny</option></select></div>
+<div class="setting"><label id="fillLabel" for="fill"></label><select id="fill"><option value="image_mean"></option><option value="blur"></option></select></div>
+</div>
+<p class="note" id="decision"></p>
+</section>
+<div class="layout" style="margin-top:16px">
+<section class="panel"><h2 id="methodTitle"></h2>
+<table id="methods"></table><p id="methodHelp"></p>
+</section>
+<section class="panel" id="chart">
+<div class="row"><h2 id="plotTitle"></h2><span id="choice"></span></div>
+<div class="legend" id="plotKey"></div>
+<svg id="plot" viewBox="0 0 480 218" role="img" aria-labelledby="plotTitle"></svg>
+<label for="budget" id="budgetLabel" class="hint"></label>
+<input type="range" id="budget" min="0" max="4" step="1" value="2">
+<p id="readings"></p>
+</section>
+</div>
+</section>
+<footer id="notes"></footer>
+</main>
+<script type="application/json" id="payload">{"summary":{"bird":{"resnet":{"n":450,"same":426,"random":402,"lost":34,"recovered":10,"drop":5.333333333333333},"convnext":{"n":450,"same":421,"random":385,"lost":48,"recovered":12,"drop":8.0}},"All":{"resnet":{"n":4050,"same":3673,"random":3482,"lost":295,"recovered":104,"drop":4.716049382716049},"convnext":{"n":4050,"same":3699,"random":3446,"lost":366,"recovered":113,"drop":6.246913580246914}},"carnivore":{"resnet":{"n":450,"same":424,"random":418,"lost":9,"recovered":3,"drop":1.3333333333333333},"convnext":{"n":450,"same":430,"random":412,"lost":25,"recovered":7,"drop":4.0}},"dog":{"resnet":{"n":450,"same":444,"random":440,"lost":7,"recovered":3,"drop":0.8888888888888888},"convnext":{"n":450,"same":448,"random":440,"lost":10,"recovered":2,"drop":1.7777777777777777}},"fish":{"resnet":{"n":450,"same":387,"random":348,"lost":63,"recovered":24,"drop":8.666666666666666},"convnext":{"n":450,"same":391,"random":339,"lost":71,"recovered":19,"drop":11.555555555555555}},"insect":{"resnet":{"n":450,"same":396,"random":355,"lost":54,"recovered":13,"drop":9.11111111111111},"convnext":{"n":450,"same":396,"random":340,"lost":70,"recovered":14,"drop":12.444444444444445}},"musical instrument":{"resnet":{"n":450,"same":349,"random":319,"lost":51,"recovered":21,"drop":6.666666666666667},"convnext":{"n":450,"same":364,"random":324,"lost":62,"recovered":22,"drop":8.88888888888889}},"primate":{"resnet":{"n":450,"same":433,"random":424,"lost":12,"recovered":3,"drop":2.0},"convnext":{"n":450,"same":442,"random":431,"lost":14,"recovered":3,"drop":2.4444444444444446}},"reptile":{"resnet":{"n":450,"same":421,"random":411,"lost":22,"recovered":12,"drop":2.2222222222222223},"convnext":{"n":450,"same":413,"random":401,"lost":27,"recovered":15,"drop":2.6666666666666665}},"wheeled vehicle":{"resnet":{"n":450,"same":393,"random":365,"lost":43,"recovered":15,"drop":6.222222222222222},"convnext":{"n":450,"same":394,"random":374,"lost":39,"recovered":19,"drop":4.444444444444445}}},"band":{"resnet":[3.802469135802469,5.679012345679013],"convnext":[5.2592592592592595,7.259876543209873],"difference":[0.4691358024691358,2.617283950617284]},"curves":[{"model":"ResNet-50","stage":"selection","fill":"image_mean","method":"Grad-CAM","removed":[2.1502527046,9.4007266075,15.7149112649,21.8021995885,24.6907027086],"retained":[22.8396018232,14.2416318847,7.9415728902,4.6849718576,3.4240919341],"score":4.342081001528946,"removeMean":14.655006562576315,"keepMean":10.312925561047368},{"model":"ResNet-50","stage":"selection","fill":"image_mean","method":"Integrated Gradients","removed":[2.8421678979,6.0876642757,8.4234554155,9.5143179802,10.808234965],"retained":[22.4866684909,8.5925379882,5.2529180247,0.4477287974,0.0962771051],"score":0.8652965237578938,"removeMean":7.58378521271842,"keepMean":6.718488688960527},{"model":"ResNet-50","stage":"selection","fill":"image_mean","method":"Occlusion","removed":[13.1217622219,14.2292250476,14.7061271345,14.1430474233,14.6183046843],"retained":[23.8010088882,9.2873978584,1.9769730403,-1.3730429258,-6.6242036016],"score":9.156011204947369,"removeMean":14.229552065194738,"keepMean":5.07354086024737},{"model":"ResNet-50","stage":"selection","fill":"image_mean","method":"Score-CAM","removed":[3.7252930169,8.2711644284,15.3038690467,20.925329904,24.6168114617],"retained":[24.8780738935,16.0902857843,11.1072109857,7.5667134972,4.2462517021],"score":1.5716118254631581,"removeMean":14.241368811007895,"keepMean":12.669756985544737},{"model":"ResNet-50","stage":"selection","fill":"image_mean","method":"Random","removed":[-1.071462061,-1.8450937617,-1.3444288479,1.1048267761,4.2941368102],"retained":[30.6457192171,21.6943134192,11.2407284442,5.5975048999,4.9284240924],"score":-14.810600088513159,"removeMean":-0.2666460046131579,"keepMean":14.543954083900001},{"model":"ResNet-50","stage":"selection","fill":"blur","method":"Grad-CAM","removed":[3.5546831756,6.2815399934,11.7002964123,17.4551550309,21.1585379154],"retained":[21.2390342334,11.5572862089,4.2842377924,1.9044989839,-0.4969744477],"score":4.1989295429052635,"removeMean":11.561113865123685,"keepMean":7.362184322218422},{"model":"ResNet-50","stage":"selection","fill":"blur","method":"Integrated Gradients","removed":[3.7297970615,6.7240991619,8.2376458201,9.0662613656,11.677488873],"retained":[21.7749086281,14.8781811079,10.0952281192,4.801242158,2.8750491251],"score":-3.072296537473684,"removeMean":7.80454586605,"keepMean":10.876842403523684},{"model":"ResNet-50","stage":"selection","fill":"blur","method":"Occlusion","removed":[11.6182062609,10.3139511599,10.9578067002,9.755473421,11.5338882962],"retained":[21.0433909809,13.100106623,6.5042312394,4.3433746509,-1.6146899625],"score":1.8645125879657893,"removeMean":10.65114273366579,"keepMean":8.7866301457},{"model":"ResNet-50","stage":"selection","fill":"blur","method":"Score-CAM","removed":[5.014096634,5.6276421068,10.2033254318,15.6296860266,19.6993099065],"retained":[20.9160815272,12.5011206191,7.2364957475,3.6935307665,0.7900585017],"score":1.696999742476315,"removeMean":10.601172958457894,"keepMean":8.90417321598158},{"model":"ResNet-50","stage":"selection","fill":"blur","method":"Random","removed":[-2.1362418195,-2.4493403722,-0.6609878544,-0.1102595311,4.3909014068],"retained":[28.9251489999,23.8088694349,17.2400453143,9.1281059193,4.789828982],"score":-17.9379048213,"removeMean":-0.6635058293736842,"keepMean":17.274398991926315},{"model":"ConvNeXt-Tiny","stage":"selection","fill":"image_mean","method":"Grad-CAM","removed":[9.5255926645,18.8476248375,26.8696950578,32.5597945068,38.6070160739],"retained":[42.6825615422,26.6919178888,18.9014931147,12.8011601542,9.3551916991],"score":3.4286645053184195,"removeMean":25.059667819271052,"keepMean":21.631003313952633},{"model":"ConvNeXt-Tiny","stage":"selection","fill":"image_mean","method":"Integrated Gradients","removed":[6.317629036,10.8580522219,15.3244308279,21.0742431631,24.4852491934],"retained":[42.9366308544,28.3655715589,17.5008322795,15.3578652255,13.2370026927],"score":-7.460363935178945,"removeMean":15.290056866302633,"keepMean":22.750420801481578},{"model":"ConvNeXt-Tiny","stage":"selection","fill":"image_mean","method":"Occlusion","removed":[15.0016980577,20.2806312239,23.0316032252,26.3841846839,28.9710684079],"retained":[45.2073955132,29.7002308816,17.8068190513,8.9436001651,4.8366453881],"score":1.5927976482342139,"removeMean":22.67033606753158,"keepMean":21.077538419297365},{"model":"ConvNeXt-Tiny","stage":"selection","fill":"image_mean","method":"Score-CAM","removed":[7.4383889832,12.5342120365,18.1873340956,21.4633825038,23.6791060451],"retained":[48.1295402834,38.9335620693,30.8386507051,23.8406757483,19.7254457376],"score":-15.777458444592106,"removeMean":16.639322972410525,"keepMean":32.41678141700263},{"model":"ConvNeXt-Tiny","stage":"selection","fill":"image_mean","method":"Random","removed":[1.2363267369,5.6214868308,9.7163090369,13.1477718273,18.1729690679],"retained":[50.4344672492,40.98951681,30.0898026613,25.8504352781,21.3551179185],"score":-24.485750133081577,"removeMean":9.2258267126,"keepMean":33.71157684568158},{"model":"ConvNeXt-Tiny","stage":"selection","fill":"blur","method":"Grad-CAM","removed":[19.1642316224,24.1980466614,30.5910009943,34.0754615609,38.0431546136],"retained":[36.5938067633,29.2250195953,25.2064470336,21.8237760301,19.8011178741],"score":2.6226645078605237,"removeMean":29.014826504513156,"keepMean":26.392161996652632},{"model":"ConvNeXt-Tiny","stage":"selection","fill":"blur","method":"Integrated Gradients","removed":[17.8894995432,22.9962474325,26.6875675693,30.1454296501,33.0456025381],"retained":[39.6037228116,32.0569426546,25.6719729046,22.4760037154,21.2818362792],"score":-1.919532196528948,"removeMean":26.046761177297366,"keepMean":27.966293373826314},{"model":"ConvNeXt-Tiny","stage":"selection","fill":"blur","method":"Occlusion","removed":[21.8821490628,28.7998505858,32.549886065,35.298681937,35.9451226021],"retained":[38.9811528402,30.8284280128,24.8225559056,17.7796131165,15.024815744],"score":5.60119355931316,"removeMean":31.16780893851053,"keepMean":25.56661537919737},{"model":"ConvNeXt-Tiny","stage":"selection","fill":"blur","method":"Score-CAM","removed":[14.2958293617,20.1649130219,23.8465370367,26.7384192875,28.5596092035],"retained":[41.0779663776,36.852306587,32.3562596593,29.2936106564,27.7394101189],"score":-10.673625603636836,"removeMean":22.80204888936842,"keepMean":33.47567449300526},{"model":"ConvNeXt-Tiny","stage":"selection","fill":"blur","method":"Random","removed":[10.8626340475,17.6352913978,21.156327413,23.2670913699,26.6773934114],"retained":[43.1718228675,40.2686813122,33.4426818881,30.1434004845,27.1471299779],"score":-15.118660955063156,"removeMean":19.95638827158421,"keepMean":35.075049226647366},{"model":"ResNet-50","stage":"heldout","fill":"image_mean","method":"Occlusion","removed":[12.5547159525,13.3281135249,10.7329119338,10.2496438577,11.5749493924],"retained":[23.6723684561,11.0504570314,2.022782618,-2.993364806,-8.0943718801],"score":6.63563049048158,"removeMean":11.62974806943158,"keepMean":4.99411757895},{"model":"ResNet-50","stage":"heldout","fill":"image_mean","method":"Random","removed":[-0.6115597859,0.1128932585,-1.7737128234,0.2433714053,1.7095999896],"retained":[30.5067648035,17.4448475904,10.1644299676,7.3888618592,2.7718949753],"score":-13.601347057997367,"removeMean":-0.27992768348421054,"keepMean":13.321419374513157},{"model":"ResNet-50","stage":"heldout","fill":"blur","method":"Occlusion","removed":[8.5260132721,9.2154097309,7.2122662556,6.3288041349,4.8292249069],"retained":[20.5976122266,11.6936442835,3.4435112816,-2.618529809,-5.3381804894],"score":1.9406009611000004,"removeMean":7.452183238610526,"keepMean":5.511582277510525},{"model":"ResNet-50","stage":"heldout","fill":"blur","method":"Random","removed":[-0.5145547166,-0.8452464619,-2.8817188284,-1.3707155817,1.9570720548],"retained":[24.2530564219,19.5737111486,12.5341251389,7.2012336345,1.4629331024],"score":-14.667291015965787,"removeMean":-1.1671204868973684,"keepMean":13.50017052906842},{"model":"ConvNeXt-Tiny","stage":"heldout","fill":"image_mean","method":"Grad-CAM","removed":[11.0373166752,19.1642205722,26.439898577,32.3606656776,37.5607334791],"retained":[47.0267981788,30.5134872264,20.8995942088,14.8884282422,12.3689430098],"score":0.52579653731053,"removeMean":25.07149210217895,"keepMean":24.54569556486842},{"model":"ConvNeXt-Tiny","stage":"heldout","fill":"image_mean","method":"Random","removed":[1.6327006243,7.5147409755,12.1985725764,16.7880320026,20.2286153413],"retained":[51.2103690636,39.9273424989,29.643940104,25.5765034129,21.2757421712],"score":-21.83559954523158,"removeMean":11.507983895502633,"keepMean":33.343583440734214},{"model":"ConvNeXt-Tiny","stage":"heldout","fill":"blur","method":"Grad-CAM","removed":[18.37278038,28.5882255006,33.7432594654,37.0311798657,40.4254416423],"retained":[38.093875034,28.3833860689,22.396106898,19.1717986349,18.9864101592],"score":6.931710624489476,"removeMean":31.84634570843421,"keepMean":24.914635083944734},{"model":"ConvNeXt-Tiny","stage":"heldout","fill":"blur","method":"Random","removed":[10.084971651,19.1489480187,23.8293093153,27.1377626393,29.5472720048],"retained":[43.2316846649,38.9890948911,36.2538330619,33.0510398797,30.5891136059],"score":-14.362292969144733,"removeMean":22.174641667576317,"keepMean":36.53693463672105}],"held":[{"model":"ResNet-50","fill":"image_mean","method":"Occlusion","advantage_pp":"20.2369775295","low_pp":"16.3694097352","high_pp":"24.5697928262"},{"model":"ResNet-50","fill":"blur","method":"Occlusion","advantage_pp":"16.6078918792","low_pp":"12.8062193775","high_pp":"20.9833051461"},{"model":"ConvNeXt-Tiny","fill":"image_mean","method":"Grad-CAM","advantage_pp":"22.3613959491","low_pp":"17.6316148920","high_pp":"27.2450527879"},{"model":"ConvNeXt-Tiny","fill":"blur","method":"Grad-CAM","advantage_pp":"21.2940035372","low_pp":"16.8756516465","high_pp":"25.9009740948"}],"budgets":[5,10,15,20,24]}</script>
+<script>
+const data=JSON.parse(document.getElementById('payload').textContent),$=id=>document.getElementById(id);
+const labels={All:['All classes','全部类别'],bird:['Bird','鸟类'],dog:['Dog','犬类'],insect:['Insect','昆虫'],fish:['Fish','鱼类'],primate:['Primate','灵长类'],reptile:['Reptile','爬行类'],carnivore:['Carnivore','食肉动物'],'wheeled vehicle':['Wheeled vehicle','轮式车辆'],'musical instrument':['Musical instrument','乐器']};
+const categories=Object.keys(labels).slice(1).sort((a,b)=>data.summary[b].convnext.drop-data.summary[a].convnext.drop);
+let zh=false, explain=false, category='All', method='';
+const t=(en,cn)=>zh?cn:en, put=(id,text)=>$(id).textContent=text, label=k=>t(...labels[k]);
+const fmt=n=>n.toLocaleString('en-US'),f=n=>Number(n).toFixed(2),unit=()=>t(' pp',' 个百分点');
+const key=(cls,name)=>'<span class="keys"><i class="'+cls+'"></i>'+name+'</span>';
+const band=v=>v.map(f).join('–');
+function overview(){
+ const {resnet:r,convnext:c}=data.summary[category],all=category==='All';
+ const diff=c.drop-r.drop;
+ put('same',t('Same-class background','同类背景'));
+ put('rand',t('Random background','随机背景'));
+ put('caption',t('Illustration only · the same foreground on two backgrounds','原理示意图 · 前景相同，背景不同。未用于模型测试。'));
+ $('category').innerHTML=['All',...categories].map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('');
+ $('category').value=category;$('category').setAttribute('aria-label',t('Category','类别'));
+ put('dataset','ImageNet-9   /   '+fmt(r.n)+t(' pairs',' 对'));
+ put('question',t('How much did accuracy drop?','换背景后，准确率下降多少？'));
+ $('numbers').innerHTML=[['r','ResNet-50',r],['c','ConvNeXt-Tiny',c]].map(([cls,name,m])=>
+  '<div class="metric">'+key(cls,name)+'<span class="numbers">'+f(m.same*100/m.n)+'% → '+f(m.random*100/m.n)+'% <strong>−'+f(m.drop)+' pp</strong></span></div>').join('');
+ const higher=diff>0?'ConvNeXt-Tiny':'ResNet-50';
+ put('diff',t(higher+' lost '+f(Math.abs(diff))+' pp more.',higher+' 的降幅大 '+f(Math.abs(diff))+' 个百分点。')+
+    (all?t(' The paired 95% interval is ',' 配对差值的 95% 区间为 ')+band(data.band.difference)+unit()+t('.','。'):t(' This class estimate is descriptive.',' 仅描述这个类别的结果。')));
+ put('classes',t('Accuracy drop by class (pp)','各类别准确率降幅（百分点）'));
+ put('all',t('Reset','重置'));$('legend').innerHTML=key('r','ResNet-50')+key('c','ConvNeXt-Tiny');
+ $('ranks').replaceChildren();
+ for(const k of categories){
+   const entry=data.summary[k],v=entry.resnet.drop,w=entry.convnext.drop;
+   const button=document.createElement('button');
+   button.className='cat';button.setAttribute('aria-pressed',String(k===category));
+   button.setAttribute('aria-label',label(k)+' ResNet-50 '+f(v)+' ConvNeXt-Tiny '+f(w));
+   button.innerHTML='<span>'+label(k)+'</span><span class="bars"><i class="r" style="width:'+v/15*100+'%"></i><i class="c" style="width:'+w/15*100+'%"></i></span><b><span>'+f(v)+'</span> <span>'+f(w)+'</span></b>';
+   button.onclick=()=>{category=k;overview();$('ranks').children[categories.indexOf(k)].focus({preventScroll:true})};
+   $('ranks').append(button);
+ }
+ put('outcome',t('Paired outcomes','同一前景的预测变化'));put('size',label(category)+' · '+fmt(r.n));
+ const row=(name,fn)=>'<tr><td>'+name+'</td><td>'+fmt(fn(r))+'</td><td>'+fmt(fn(c))+'</td></tr>';
+ $('summary').innerHTML='<thead><tr><th>'+t('Same → random','同类 → 随机')+'</th><th>ResNet-50</th><th>ConvNeXt-Tiny</th></tr></thead><tbody>'+
+ row(t('Both correct','两次都对'),m=>m.same-m.lost)+row(t('Correct → wrong','由对变错'),m=>m.lost)+row(t('Wrong → correct','由错变对'),m=>m.recovered)+row(t('Both wrong','两次都错'),m=>m.n-m.same-m.recovered)+
+ '</tbody><tfoot>'+row(t('Net loss','净减少的正确数'),m=>m.lost-m.recovered)+'</tfoot>';
+ put('context',t('ResNet-50 lost '+r.lost+' correct predictions and recovered '+r.recovered+'. This leaves '+(r.lost-r.recovered)+' fewer correct out of '+fmt(r.n)+'.',
+   'ResNet-50 有 '+r.lost+' 对由对变错，另有 '+r.recovered+' 对由错变对。两者相减，'+fmt(r.n)+' 对中净少答对 '+(r.lost-r.recovered)+' 对。'));
+ put('pairNote',t('Select a class to compare the same 450 foregrounds. The bars use a common 0–15 point scale.','点击类别，比较相同的 450 个前景。所有条形共用 0 至 15 个百分点的刻度。'));
+}
+function methods(reset=false){
+ const model=$('model').value,fill=$('fill').value,stage=$('stage').value,held=stage==='heldout';
+ const rows=data.curves.filter(r=>r.model===model&&r.fill===fill&&r.stage===stage).sort((a,b)=>b.score-a.score);
+ const chosen=data.held.find(r=>r.model===model&&r.fill===fill);
+ const winner=rows.find(r=>r.method!=='Random').method;
+ if(reset||!rows.some(r=>r.method===method))method=winner;
+ const current=rows.find(r=>r.method===method);
+ put('methodHeading',t('Which explanation identifies the most useful tiles?','哪种解释方法找到了更有用的区域？'));
+ put('methodIntro',t('Rank 49 tiles, then remove the highest-ranked tiles or keep only those tiles. Compare the drop in probability assigned to the true class.','把图像分为 49 格，按重要性排序。移除最重要的格子，或仅保留这些格子，观察真实类别的预测概率下降多少。'));
+ put('stageLabel',t('Split','样本'));put('modelLabel',t('Model','模型'));put('fillLabel',t('Fill','填充'));
+ $('stage').options[0].textContent=t('Selection · 45 pairs','方法选择 · 45 对');$('stage').options[1].textContent=t('Held out · 45 pairs','独立验证 · 45 对');
+ $('fill').options[0].textContent=t('Image mean','图像均值');$('fill').options[1].textContent=t('Blur','高斯模糊');
+ let verdict=t(winner+' ranked first with this fill. ',winner+' 在当前填充方式下得分最高。');
+ verdict+=fill==='image_mean'?t('This is the primary rule. The method is now fixed for the separate test.','依据预先设定的均值填充规则，独立验证时固定使用此方法。'):
+  t('The primary rule still selects '+chosen.method+' for the separate test.','独立验证仍沿用均值填充选出的 '+chosen.method+'。');
+ if(held)verdict=t(chosen.method+' scored '+f(chosen.advantage_pp)+' points above Random on held-out pairs. The 95% interval was ',chosen.method+' 在独立验证集上比随机排序高 '+f(chosen.advantage_pp)+' 个百分点。95% 区间为 ')+band([chosen.low_pp,chosen.high_pp])+unit()+t('.','。');
+ put('decision',verdict);
+ put('methodTitle',t('Masking scores (pp)','遮挡实验得分（百分点）'));
+ $('methods').innerHTML='<thead><tr><th>'+t('Method','方法')+'</th><th>'+t('Remove','移除')+'</th><th>'+t('Keep','保留')+'</th><th>'+t('Score','得分')+'</th></tr></thead><tbody></tbody>';
+ for (const r of rows){
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td><button aria-pressed="'+(r===current)+'">'+r.method+'</button></td><td>'+f(r.removeMean)+'</td><td>'+f(r.keepMean)+'</td><td><b>'+f(r.score)+'</b></td>';
+  tr.querySelector('button').onclick=()=>{method=r.method;methods();document.querySelector('#methods button[aria-pressed=true]').focus({preventScroll:true})};
+  $('methods').querySelector('tbody').append(tr);
+ }
+ put('methodHelp',t('Choose a method to inspect its curve. Score = area-normalized drop after removal minus the drop after retention. Larger is better under this test.','点击方法查看曲线。得分等于移除和保留两条曲线在测量区间上的平均降幅之差。本测试中分数越高越好。'));
+ put('plotTitle',t('True-class probability drop (pp)','真实类别概率降幅（百分点）'));put('choice',method);
+ $('plotKey').innerHTML=key('r',t('Remove top tiles','移除高分区域'))+key('c',t('Keep top tiles','仅保留高分区域'));
+ const idx=Number($('budget').value),n=data.budgets[idx];
+ const vals=rows.flatMap(r=>[...r.removed,...r.retained]),low=Math.min(0,Math.floor(Math.min(...vals)/10)*10),high=Math.max(10,Math.ceil(Math.max(...vals)/10)*10);
+ const x=i=>43+(data.budgets[i]-5)*413/19,y=v=>184-164*(v-low)/(high-low);
+ let svg='';
+ for(let a=low;a<=high;a+=10)svg+='<path d="M43 '+y(a)+'H456" stroke="'+(a===0?'#8d9dac':'#e0e6eb')+'"/><text x="32" y="'+(y(a)+5)+'" fill="#526774" text-anchor="end" font-size="14">'+a+'</text>';
+ svg+='<path d="M'+x(idx)+' 10V184" stroke="#83928d" stroke-dasharray="4 4"/>';
+ for(const [set,color] of [[current.removed,'#3e6297'],[current.retained,'#bf512f']]){
+   svg+='<polyline stroke-width="3" stroke="'+color+'" fill="none" points="'+set.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+   svg+=set.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===idx?6:4)+'" stroke="white" stroke-width="1.5" fill="'+color+'"/>').join('');
+ }
+ svg+=data.budgets.map((v,i)=>'<text x="'+x(i)+'" y="208" font-size="15" text-anchor="middle" fill="#526774">'+v+'</text>').join('');
+ $('plot').innerHTML=svg;
+ put('budgetLabel',t('Selected tiles','选取格数')+' · '+n+' / 49 ('+f(100*n/49)+'%)');
+ put('readings',t('Remove','移除')+' '+f(current.removed[idx])+' pp   ·   '+t('Keep','保留')+' '+f(current.retained[idx])+' pp');
+}
+function draw(){
+ document.documentElement.lang=t('en','zh-Hans');
+ put('lang',t('中文','English'));put('swap',t('Backgrounds','背景对照'));put('xai',t('Explanations','解释方法'));
+ $('swap').setAttribute('aria-pressed',String(!explain));$('xai').setAttribute('aria-pressed',String(explain));
+ $('overview').hidden=explain;$('methodsPage').hidden=!explain;
+ put('notes',explain?t('The two splits share no foregrounds. Both backgrounds are averaged per foreground. The held-out comparison uses only the selected method and Random.','两组前景没有重叠。每个前景取两种背景的平均值。独立验证仅比较预先选定的方法和随机排序。'):t('pp = percentage points. Intervals use 2,000 class-stratified paired draws. The results describe these two checkpoints and this intervention.','pp 代表百分点。区间来自 2,000 次按类别分层的配对重采样。结果仅描述这两个模型权重版本和本次背景替换。'));
+ if(explain)methods();else overview();
+}
+$('lang').onclick=()=>{zh=!zh;draw()};
+$('swap').onclick=()=>{explain=false;draw()};
+$('xai').onclick=()=>{explain=true;draw()};
+$('category').onchange=e=>{category=e.target.value;overview()};
+$('all').onclick=()=>{category='All';overview()};
+for(const id of ['stage','model','fill'])$(id).onchange=()=>methods(true);
+$('budget').oninput=()=>methods();
+draw();
+</script>
+</html>

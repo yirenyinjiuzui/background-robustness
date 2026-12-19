@@ -1,0 +1,5 @@
+model,fill,method,advantage_pp,low_pp,high_pp
+ResNet-50,image_mean,Occlusion,20.2369775295,16.3694097352,24.5697928262
+ResNet-50,blur,Occlusion,16.6078918792,12.8062193775,20.9833051461
+ConvNeXt-Tiny,image_mean,Grad-CAM,22.3613959491,17.6316148920,27.2450527879
+ConvNeXt-Tiny,blur,Grad-CAM,21.2940035372,16.8756516465,25.9009740948

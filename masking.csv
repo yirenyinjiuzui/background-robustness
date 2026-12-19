@@ -1,0 +1,141 @@
+split,model,fill,method,tiles,removed_pp,retained_pp
+selection,ResNet-50,image_mean,Grad-CAM,5,2.1502527046,22.8396018232
+selection,ResNet-50,image_mean,Grad-CAM,10,9.4007266075,14.2416318847
+selection,ResNet-50,image_mean,Grad-CAM,15,15.7149112649,7.9415728902
+selection,ResNet-50,image_mean,Grad-CAM,20,21.8021995885,4.6849718576
+selection,ResNet-50,image_mean,Grad-CAM,24,24.6907027086,3.4240919341
+selection,ResNet-50,image_mean,Integrated Gradients,5,2.8421678979,22.4866684909
+selection,ResNet-50,image_mean,Integrated Gradients,10,6.0876642757,8.5925379882
+selection,ResNet-50,image_mean,Integrated Gradients,15,8.4234554155,5.2529180247
+selection,ResNet-50,image_mean,Integrated Gradients,20,9.5143179802,0.4477287974
+selection,ResNet-50,image_mean,Integrated Gradients,24,10.8082349650,0.0962771051
+selection,ResNet-50,image_mean,Occlusion,5,13.1217622219,23.8010088882
+selection,ResNet-50,image_mean,Occlusion,10,14.2292250476,9.2873978584
+selection,ResNet-50,image_mean,Occlusion,15,14.7061271345,1.9769730403
+selection,ResNet-50,image_mean,Occlusion,20,14.1430474233,-1.3730429258
+selection,ResNet-50,image_mean,Occlusion,24,14.6183046843,-6.6242036016
+selection,ResNet-50,image_mean,Score-CAM,5,3.7252930169,24.8780738935
+selection,ResNet-50,image_mean,Score-CAM,10,8.2711644284,16.0902857843
+selection,ResNet-50,image_mean,Score-CAM,15,15.3038690467,11.1072109857
+selection,ResNet-50,image_mean,Score-CAM,20,20.9253299040,7.5667134972
+selection,ResNet-50,image_mean,Score-CAM,24,24.6168114617,4.2462517021
+selection,ResNet-50,image_mean,Random,5,-1.0714620610,30.6457192171
+selection,ResNet-50,image_mean,Random,10,-1.8450937617,21.6943134192
+selection,ResNet-50,image_mean,Random,15,-1.3444288479,11.2407284442
+selection,ResNet-50,image_mean,Random,20,1.1048267761,5.5975048999
+selection,ResNet-50,image_mean,Random,24,4.2941368102,4.9284240924
+selection,ResNet-50,blur,Grad-CAM,5,3.5546831756,21.2390342334
+selection,ResNet-50,blur,Grad-CAM,10,6.2815399934,11.5572862089
+selection,ResNet-50,blur,Grad-CAM,15,11.7002964123,4.2842377924
+selection,ResNet-50,blur,Grad-CAM,20,17.4551550309,1.9044989839
+selection,ResNet-50,blur,Grad-CAM,24,21.1585379154,-0.4969744477
+selection,ResNet-50,blur,Integrated Gradients,5,3.7297970615,21.7749086281
+selection,ResNet-50,blur,Integrated Gradients,10,6.7240991619,14.8781811079
+selection,ResNet-50,blur,Integrated Gradients,15,8.2376458201,10.0952281192
+selection,ResNet-50,blur,Integrated Gradients,20,9.0662613656,4.8012421580
+selection,ResNet-50,blur,Integrated Gradients,24,11.6774888730,2.8750491251
+selection,ResNet-50,blur,Occlusion,5,11.6182062609,21.0433909809
+selection,ResNet-50,blur,Occlusion,10,10.3139511599,13.1001066230
+selection,ResNet-50,blur,Occlusion,15,10.9578067002,6.5042312394
+selection,ResNet-50,blur,Occlusion,20,9.7554734210,4.3433746509
+selection,ResNet-50,blur,Occlusion,24,11.5338882962,-1.6146899625
+selection,ResNet-50,blur,Score-CAM,5,5.0140966340,20.9160815272
+selection,ResNet-50,blur,Score-CAM,10,5.6276421068,12.5011206191
+selection,ResNet-50,blur,Score-CAM,15,10.2033254318,7.2364957475
+selection,ResNet-50,blur,Score-CAM,20,15.6296860266,3.6935307665
+selection,ResNet-50,blur,Score-CAM,24,19.6993099065,0.7900585017
+selection,ResNet-50,blur,Random,5,-2.1362418195,28.9251489999
+selection,ResNet-50,blur,Random,10,-2.4493403722,23.8088694349
+selection,ResNet-50,blur,Random,15,-0.6609878544,17.2400453143
+selection,ResNet-50,blur,Random,20,-0.1102595311,9.1281059193
+selection,ResNet-50,blur,Random,24,4.3909014068,4.7898289820
+selection,ConvNeXt-Tiny,image_mean,Grad-CAM,5,9.5255926645,42.6825615422
+selection,ConvNeXt-Tiny,image_mean,Grad-CAM,10,18.8476248375,26.6919178888
+selection,ConvNeXt-Tiny,image_mean,Grad-CAM,15,26.8696950578,18.9014931147
+selection,ConvNeXt-Tiny,image_mean,Grad-CAM,20,32.5597945068,12.8011601542
+selection,ConvNeXt-Tiny,image_mean,Grad-CAM,24,38.6070160739,9.3551916991
+selection,ConvNeXt-Tiny,image_mean,Integrated Gradients,5,6.3176290360,42.9366308544
+selection,ConvNeXt-Tiny,image_mean,Integrated Gradients,10,10.8580522219,28.3655715589
+selection,ConvNeXt-Tiny,image_mean,Integrated Gradients,15,15.3244308279,17.5008322795
+selection,ConvNeXt-Tiny,image_mean,Integrated Gradients,20,21.0742431631,15.3578652255
+selection,ConvNeXt-Tiny,image_mean,Integrated Gradients,24,24.4852491934,13.2370026927
+selection,ConvNeXt-Tiny,image_mean,Occlusion,5,15.0016980577,45.2073955132
+selection,ConvNeXt-Tiny,image_mean,Occlusion,10,20.2806312239,29.7002308816
+selection,ConvNeXt-Tiny,image_mean,Occlusion,15,23.0316032252,17.8068190513
+selection,ConvNeXt-Tiny,image_mean,Occlusion,20,26.3841846839,8.9436001651
+selection,ConvNeXt-Tiny,image_mean,Occlusion,24,28.9710684079,4.8366453881
+selection,ConvNeXt-Tiny,image_mean,Score-CAM,5,7.4383889832,48.1295402834
+selection,ConvNeXt-Tiny,image_mean,Score-CAM,10,12.5342120365,38.9335620693
+selection,ConvNeXt-Tiny,image_mean,Score-CAM,15,18.1873340956,30.8386507051
+selection,ConvNeXt-Tiny,image_mean,Score-CAM,20,21.4633825038,23.8406757483
+selection,ConvNeXt-Tiny,image_mean,Score-CAM,24,23.6791060451,19.7254457376
+selection,ConvNeXt-Tiny,image_mean,Random,5,1.2363267369,50.4344672492
+selection,ConvNeXt-Tiny,image_mean,Random,10,5.6214868308,40.9895168100
+selection,ConvNeXt-Tiny,image_mean,Random,15,9.7163090369,30.0898026613
+selection,ConvNeXt-Tiny,image_mean,Random,20,13.1477718273,25.8504352781
+selection,ConvNeXt-Tiny,image_mean,Random,24,18.1729690679,21.3551179185
+selection,ConvNeXt-Tiny,blur,Grad-CAM,5,19.1642316224,36.5938067633
+selection,ConvNeXt-Tiny,blur,Grad-CAM,10,24.1980466614,29.2250195953
+selection,ConvNeXt-Tiny,blur,Grad-CAM,15,30.5910009943,25.2064470336
+selection,ConvNeXt-Tiny,blur,Grad-CAM,20,34.0754615609,21.8237760301
+selection,ConvNeXt-Tiny,blur,Grad-CAM,24,38.0431546136,19.8011178741
+selection,ConvNeXt-Tiny,blur,Integrated Gradients,5,17.8894995432,39.6037228116
+selection,ConvNeXt-Tiny,blur,Integrated Gradients,10,22.9962474325,32.0569426546
+selection,ConvNeXt-Tiny,blur,Integrated Gradients,15,26.6875675693,25.6719729046
+selection,ConvNeXt-Tiny,blur,Integrated Gradients,20,30.1454296501,22.4760037154
+selection,ConvNeXt-Tiny,blur,Integrated Gradients,24,33.0456025381,21.2818362792
+selection,ConvNeXt-Tiny,blur,Occlusion,5,21.8821490628,38.9811528402
+selection,ConvNeXt-Tiny,blur,Occlusion,10,28.7998505858,30.8284280128
+selection,ConvNeXt-Tiny,blur,Occlusion,15,32.5498860650,24.8225559056
+selection,ConvNeXt-Tiny,blur,Occlusion,20,35.2986819370,17.7796131165
+selection,ConvNeXt-Tiny,blur,Occlusion,24,35.9451226021,15.0248157440
+selection,ConvNeXt-Tiny,blur,Score-CAM,5,14.2958293617,41.0779663776
+selection,ConvNeXt-Tiny,blur,Score-CAM,10,20.1649130219,36.8523065870
+selection,ConvNeXt-Tiny,blur,Score-CAM,15,23.8465370367,32.3562596593
+selection,ConvNeXt-Tiny,blur,Score-CAM,20,26.7384192875,29.2936106564
+selection,ConvNeXt-Tiny,blur,Score-CAM,24,28.5596092035,27.7394101189
+selection,ConvNeXt-Tiny,blur,Random,5,10.8626340475,43.1718228675
+selection,ConvNeXt-Tiny,blur,Random,10,17.6352913978,40.2686813122
+selection,ConvNeXt-Tiny,blur,Random,15,21.1563274130,33.4426818881
+selection,ConvNeXt-Tiny,blur,Random,20,23.2670913699,30.1434004845
+selection,ConvNeXt-Tiny,blur,Random,24,26.6773934114,27.1471299779
+heldout,ResNet-50,image_mean,Occlusion,5,12.5547159525,23.6723684561
+heldout,ResNet-50,image_mean,Occlusion,10,13.3281135249,11.0504570314
+heldout,ResNet-50,image_mean,Occlusion,15,10.7329119338,2.0227826180
+heldout,ResNet-50,image_mean,Occlusion,20,10.2496438577,-2.9933648060
+heldout,ResNet-50,image_mean,Occlusion,24,11.5749493924,-8.0943718801
+heldout,ResNet-50,image_mean,Random,5,-0.6115597859,30.5067648035
+heldout,ResNet-50,image_mean,Random,10,0.1128932585,17.4448475904
+heldout,ResNet-50,image_mean,Random,15,-1.7737128234,10.1644299676
+heldout,ResNet-50,image_mean,Random,20,0.2433714053,7.3888618592
+heldout,ResNet-50,image_mean,Random,24,1.7095999896,2.7718949753
+heldout,ResNet-50,blur,Occlusion,5,8.5260132721,20.5976122266
+heldout,ResNet-50,blur,Occlusion,10,9.2154097309,11.6936442835
+heldout,ResNet-50,blur,Occlusion,15,7.2122662556,3.4435112816
+heldout,ResNet-50,blur,Occlusion,20,6.3288041349,-2.6185298090
+heldout,ResNet-50,blur,Occlusion,24,4.8292249069,-5.3381804894
+heldout,ResNet-50,blur,Random,5,-0.5145547166,24.2530564219
+heldout,ResNet-50,blur,Random,10,-0.8452464619,19.5737111486
+heldout,ResNet-50,blur,Random,15,-2.8817188284,12.5341251389
+heldout,ResNet-50,blur,Random,20,-1.3707155817,7.2012336345
+heldout,ResNet-50,blur,Random,24,1.9570720548,1.4629331024
+heldout,ConvNeXt-Tiny,image_mean,Grad-CAM,5,11.0373166752,47.0267981788
+heldout,ConvNeXt-Tiny,image_mean,Grad-CAM,10,19.1642205722,30.5134872264
+heldout,ConvNeXt-Tiny,image_mean,Grad-CAM,15,26.4398985770,20.8995942088
+heldout,ConvNeXt-Tiny,image_mean,Grad-CAM,20,32.3606656776,14.8884282422
+heldout,ConvNeXt-Tiny,image_mean,Grad-CAM,24,37.5607334791,12.3689430098
+heldout,ConvNeXt-Tiny,image_mean,Random,5,1.6327006243,51.2103690636
+heldout,ConvNeXt-Tiny,image_mean,Random,10,7.5147409755,39.9273424989
+heldout,ConvNeXt-Tiny,image_mean,Random,15,12.1985725764,29.6439401040
+heldout,ConvNeXt-Tiny,image_mean,Random,20,16.7880320026,25.5765034129
+heldout,ConvNeXt-Tiny,image_mean,Random,24,20.2286153413,21.2757421712
+heldout,ConvNeXt-Tiny,blur,Grad-CAM,5,18.3727803800,38.0938750340
+heldout,ConvNeXt-Tiny,blur,Grad-CAM,10,28.5882255006,28.3833860689
+heldout,ConvNeXt-Tiny,blur,Grad-CAM,15,33.7432594654,22.3961068980
+heldout,ConvNeXt-Tiny,blur,Grad-CAM,20,37.0311798657,19.1717986349
+heldout,ConvNeXt-Tiny,blur,Grad-CAM,24,40.4254416423,18.9864101592
+heldout,ConvNeXt-Tiny,blur,Random,5,10.0849716510,43.2316846649
+heldout,ConvNeXt-Tiny,blur,Random,10,19.1489480187,38.9890948911
+heldout,ConvNeXt-Tiny,blur,Random,15,23.8293093153,36.2538330619
+heldout,ConvNeXt-Tiny,blur,Random,20,27.1377626393,33.0510398797
+heldout,ConvNeXt-Tiny,blur,Random,24,29.5472720048,30.5891136059
